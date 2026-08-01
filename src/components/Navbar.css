@@ -1,0 +1,205 @@
+.nav {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1rem clamp(1.25rem, 5vw, 5rem);
+  color: var(--white);
+  transition: padding 0.25s ease, background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+}
+
+.nav.is-scrolled {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background: rgba(6, 17, 28, 0.82);
+  border-bottom: 1px solid var(--line-dark);
+  backdrop-filter: blur(18px);
+}
+
+.nav__inner {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.nav__brand-mark {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 29px;
+  height: 29px;
+  padding: 6px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(66, 216, 232, 0.22), rgba(55, 197, 170, 0.08));
+  border: 1px solid rgba(116, 230, 241, 0.28);
+}
+
+.nav__brand-mark span {
+  display: block;
+  flex: 1;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--cyan-400);
+}
+
+.nav__brand-mark span:nth-child(1) { height: 35%; opacity: 0.55; }
+.nav__brand-mark span:nth-child(2) { height: 62%; opacity: 0.78; }
+.nav__brand-mark span:nth-child(3) { height: 92%; }
+
+.nav__menu,
+.nav__links {
+  display: flex;
+  align-items: center;
+}
+
+.nav__menu {
+  gap: 2rem;
+}
+
+.nav__links {
+  gap: 1.85rem;
+}
+
+.nav__links a {
+  position: relative;
+  color: rgba(248, 251, 253, 0.68);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav__links a::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -7px;
+  left: 0;
+  height: 1px;
+  background: var(--cyan-400);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+
+.nav__links a:hover {
+  color: var(--white);
+}
+
+.nav__links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  background: rgba(248, 251, 253, 0.08);
+  border: 1px solid rgba(248, 251, 253, 0.14);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav__cta:hover {
+  transform: translateY(-1px);
+  background: rgba(66, 216, 232, 0.12);
+  border-color: rgba(66, 216, 232, 0.36);
+}
+
+.nav__toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 10px;
+  background: rgba(248, 251, 253, 0.08);
+  border: 1px solid rgba(248, 251, 253, 0.14);
+}
+
+.nav__toggle > span:not(.sr-only) {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  margin: 5px auto;
+  background: var(--white);
+  transition: transform 0.2s ease;
+}
+
+.nav__toggle.is-open > span:nth-of-type(2) {
+  transform: translateY(3.25px) rotate(45deg);
+}
+
+.nav__toggle.is-open > span:nth-of-type(3) {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+
+@media (max-width: 860px) {
+  .nav__toggle {
+    display: block;
+  }
+
+  .nav__menu {
+    position: fixed;
+    top: 73px;
+    right: 1rem;
+    left: 1rem;
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: 16px;
+    background: rgba(9, 24, 39, 0.98);
+    border: 1px solid var(--line-dark);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav__menu.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav__links {
+    display: grid;
+    gap: 0;
+  }
+
+  .nav__links a {
+    padding: 0.9rem 0.25rem;
+    border-bottom: 1px solid var(--line-dark);
+    font-size: 0.9rem;
+  }
+
+  .nav__links a::after {
+    display: none;
+  }
+
+  .nav__cta {
+    justify-content: center;
+  }
+}

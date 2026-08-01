@@ -1,0 +1,317 @@
+.model {
+  background: var(--surface-soft);
+}
+
+.model__heading .eyebrow {
+  color: #138d9d;
+}
+
+.model__heading .section-heading__copy {
+  color: var(--slate-500);
+}
+
+.model__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.model__metric {
+  padding: 1.45rem;
+  border: 1px solid var(--line-light);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 10px 30px rgba(5, 24, 38, 0.035);
+}
+
+.model__metric > span {
+  color: var(--slate-500);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.model__metric strong {
+  display: block;
+  margin-top: 0.8rem;
+  color: var(--navy-900);
+  font-family: var(--font-mono);
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.model__metric p {
+  margin-top: 0.25rem;
+  color: var(--slate-500);
+  font-size: 0.67rem;
+}
+
+.model__pipeline {
+  display: grid;
+  grid-template-columns: 0.55fr 1fr auto 1fr;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.model__input,
+.model__stage {
+  border: 1px solid var(--line-light);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.model__input {
+  padding: 1.35rem;
+}
+
+.model__input-label {
+  color: #138d9d;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.model__input-list {
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.model__input-list span {
+  position: relative;
+  padding: 0.72rem 0.75rem 0.72rem 1.7rem;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--slate-700);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.model__input-list span::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal-400);
+  transform: translateY(-50%);
+}
+
+.model__stage {
+  min-width: 0;
+  padding: 1.45rem;
+}
+
+.model__stage--accent {
+  border-color: rgba(19, 141, 157, 0.24);
+  background: linear-gradient(150deg, rgba(66, 216, 232, 0.06), var(--surface) 48%);
+}
+
+.model__stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.model__stage-head span,
+.model__stage-head i {
+  font-family: var(--font-mono);
+  font-size: 0.59rem;
+  font-style: normal;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.model__stage-head span {
+  color: #138d9d;
+}
+
+.model__stage-head i {
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  color: var(--slate-500);
+  background: var(--surface-soft);
+}
+
+.model__stage-graphic {
+  height: 105px;
+  margin: 1.45rem 0;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.model__stage-graphic--trees {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding: 1.4rem;
+}
+
+.model__stage-graphic--trees span {
+  width: 12px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, var(--cyan-400), var(--teal-400));
+}
+
+.model__stage-graphic--trees span:nth-child(1) { height: 34%; opacity: 0.42; }
+.model__stage-graphic--trees span:nth-child(2) { height: 64%; opacity: 0.58; }
+.model__stage-graphic--trees span:nth-child(3) { height: 48%; opacity: 0.7; }
+.model__stage-graphic--trees span:nth-child(4) { height: 82%; opacity: 0.86; }
+.model__stage-graphic--trees span:nth-child(5) { height: 56%; }
+.model__stage-graphic--trees span:nth-child(6) { height: 93%; }
+
+.model__stage-graphic--lstm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1rem;
+}
+
+.model__stage-graphic--lstm span {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #107887;
+  background: rgba(66, 216, 232, 0.13);
+  border: 1px solid rgba(19, 141, 157, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+.model__stage-graphic--lstm i {
+  color: var(--slate-400);
+  font-style: normal;
+}
+
+.model__stage h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+}
+
+.model__stage > p {
+  min-height: 68px;
+  margin-top: 0.75rem;
+  color: var(--slate-500);
+  font-size: 0.77rem;
+  line-height: 1.65;
+}
+
+.model__output {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.model__output span {
+  color: var(--slate-400);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  text-transform: uppercase;
+}
+
+.model__output strong {
+  color: var(--slate-700);
+  font-size: 0.68rem;
+}
+
+.model__connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  color: #138d9d;
+}
+
+.model__connector span {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.model__connector i {
+  font-size: 1.25rem;
+  font-style: normal;
+}
+
+.model__decision {
+  margin-top: 1rem;
+  padding: 1.4rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 1rem;
+  border: 1px solid var(--line-light);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.model__decision-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: #0b7868;
+  background: rgba(55, 197, 170, 0.12);
+  font-weight: 800;
+}
+
+.model__decision span {
+  color: #138d9d;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.model__decision p {
+  max-width: 840px;
+  margin-top: 0.4rem;
+  color: var(--slate-500);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 980px) {
+  .model__pipeline {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .model__input {
+    grid-column: 1 / -1;
+  }
+
+  .model__input-list {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .model__connector {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .model__metrics,
+  .model__pipeline {
+    grid-template-columns: 1fr;
+  }
+
+  .model__input-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
